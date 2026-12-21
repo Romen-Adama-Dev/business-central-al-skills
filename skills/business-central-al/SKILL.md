@@ -201,7 +201,7 @@ $url = Get-BCArtifactUrl -Select Latest -Type OnPrem -Country w1
 New-BcContainer -accept_eula -artifactUrl $url -Credential (Get-Credential) -auth UserPassword
 ```
 
-- Si una ejecución se corta: `Get-BcContainers | Remove-BcContainer`.
+- Si una ejecución se corta, borra solo su contenedor: `Remove-BcContainer -containerName <nombre>`. `Get-BcContainers | Remove-BcContainer` los borra todos, con sus datos: no lo uses en un equipo con más contenedores.
 - AL-Go para GitHub monta CI/CD desde dos plantillas, AL-Go-PTE (por tenant) y AL-Go-AppSource, con escenarios para desplegar en sandbox, crear releases, desplegar a mano en producción y publicar en AppSource.
 - `launch.json` y pasos exactos para publicar en un tenant online: sin comprobar en estas fuentes.
 
@@ -226,7 +226,7 @@ end;
 
 - `SetLoadFields` va antes de `Get`, `Find` o `Next`. `AddLoadFields` añade sin borrar lo anterior; `SetLoadFields()` sin parámetros o `Reset` vuelven a cargarlo todo.
 - Donde más se gana es con extensiones de tabla: si no cargas ninguno de sus campos, no entran en el join. Solo para leer: insertar, borrar, renombrar, `TransferFields` o copiar a temporal necesitan todos los campos y fuerzan otra carga. Leer un campo no cargado dispara una carga JIT (otro `Get`). Pide de entrada todo lo que vayas a usar y pasa el registro con `var`.
-- En informes solo se cargan los campos de las columnas: si un trigger usa otro, `AddLoadFields` en `OnPreDataItem`. En páginas OData, en `OnFindRecord`.
+- En informes solo se cargan los campos de las columnas: si un trigger usa otro, `AddLoadFields` en `OnPreDataItem`. En páginas OData, en `OnOpenPage`: definir `OnFindRecord` desactiva los registros parciales en List y ListPart.
 
 ## Errores frecuentes
 
