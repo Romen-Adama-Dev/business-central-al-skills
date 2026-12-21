@@ -1,0 +1,13 @@
+{
+  "name": "business-central-al-skills",
+  "owner": {
+    "name": "Romen-Adama-Dev"
+  },
+  "plugins": [
+    {
+      "name": "business-central-al-skills",
+      "source": "./",
+      "description": "Guía en español para extensiones de Business Central en AL."
+    }
+  ]
+}

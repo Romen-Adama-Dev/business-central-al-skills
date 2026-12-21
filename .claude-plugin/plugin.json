@@ -1,0 +1,12 @@
+{
+  "name": "business-central-al-skills",
+  "version": "0.1.0",
+  "description": "Guía en español para desarrollar extensiones de Business Central en AL. Complementa a microsoft/BCQuality.",
+  "author": {
+    "name": "Romen-Adama-Dev"
+  },
+  "license": "MIT",
+  "skills": [
+    "./skills/"
+  ]
+}
